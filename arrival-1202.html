@@ -41,6 +41,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{ou
 .row .nm{font-size:20px}
 .row .at{margin-left:auto;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap}
 .term{flex:none;font-size:14px;font-weight:700;padding:2px 9px;border-radius:8px;white-space:nowrap;background:#2b5fa8;color:#fff}
+.term.t2{background:#b4462f}
 mark{background:light-dark(#f3dc9a,#5a4a1c);color:inherit;border-radius:3px}
 .empty{color:#dfe4ee;text-align:center;padding:20px 0}
 @media(max-width:600px){.card{padding:18px 16px 10px}.row .nm{font-size:18px}.card h3{font-size:18px}}
@@ -104,7 +105,7 @@ const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=norm(s).indexOf(q);if(i<0
 const has=(s,q)=>{if(norm(s).includes(q))return true;const a=qn(q);return AK.some(n=>String(s).includes(n)&&ALIAS[n].split('|').some(x=>x.includes(a)))};
 const view=document.getElementById('view'),qi=document.getElementById('q');
 const dayName=d=>d==='11/30'?'11月30日':'12月1日';
-const prow=(x,i,q)=>`<div class="row"><span class="n">${i+1}.</span><span class="nm">${hl(x.n,q)}</span><span class="term">${esc(x.tm)}</span><span class="at">${hl(x.f,q)} · ${esc(x.t)}落地</span></div>`;
+const prow=(x,i,q)=>`<div class="row"><span class="n">${i+1}.</span><span class="nm">${hl(x.n,q)}</span><span class="term${x.tm==='T2'?' t2':''}">${esc(x.tm)}</span><span class="at">${hl(x.f,q)} · ${esc(x.t)}落地</span></div>`;
 const card=(k,q)=>`<section class="card">
  <h3><span class="hd"><span><i>接機志工：</i>${hl(k.v,q)}</span><span><i>車型：</i>${esc(vparts(k)[0])}</span><span><i>車牌：</i>${esc(vparts(k)[1])}</span></span><span class="cnt">${k.p.length}人</span></h3>
  <ul class="route">${terms(k).map(t=>`<li>吉隆坡國際機場(${esc(t)})</li>`).join('')}<li>Sheraton酒店</li></ul>
