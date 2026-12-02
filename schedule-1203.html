@@ -110,7 +110,7 @@ function render(){
   const q=norm(qi.value.trim());
   const list=cars.filter(k=>!q||has(k.t,q)||has(k.v,q)||has(k.plate||'',q)||k.p.some(x=>has(x.n,q)||has(x.f,q)));
   if(!list.length){view.innerHTML='<p class="empty">找不到符合的姓名、志工、車次或航班。</p>';return}
-  view.innerHTML=`<h2 class="sec">12月3日<small>${list.filter(k=>!k.self).length} 車次</small></h2>`+list.map(k=>k.self?selfCard(k,q):card(k,q)).join('');
+  view.innerHTML=list.map(k=>k.self?selfCard(k,q):card(k,q)).join('');
 }
 qi.addEventListener('input',render);
 render();
